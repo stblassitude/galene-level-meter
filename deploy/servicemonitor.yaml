@@ -1,0 +1,13 @@
+# For clusters that run the Prometheus Operator. Not part of the
+# kustomization, because it needs the operator's CRDs.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: galene-level-meter
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: galene-level-meter
+  endpoints:
+    - port: http
+      interval: 15s

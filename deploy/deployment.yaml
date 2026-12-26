@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: galene-level-meter
+spec:
+  # Every replica would join, and decode, all groups.
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: galene-level-meter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: galene-level-meter
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: galene-level-meter
+          image: ghcr.io/stblassitude/galene-level-meter
+          env:
+            - name: GALENE_URL
+              value: https://audio.c3lingo.org
+            # Only needed if the groups require a password.
+            - name: GALENE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: galene-level-meter
+                  key: password
+                  optional: true
+          ports:
+            - name: http
+              containerPort: 8080
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]
