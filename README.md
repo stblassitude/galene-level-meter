@@ -97,8 +97,7 @@ For pushes to `main` and for `v*` tags it also publishes an image for amd64 and
 arm64 to `ghcr.io/stblassitude/galene-level-meter`, tagged `latest` (`main`
 only), `sha-<commit>`, and with the version for tags.
 
-New packages on ghcr.io are private. After the first build, either make the
-package public in its settings on GitHub, or configure an image pull secret.
+The package is public, so the cluster needs no image pull secret.
 
     kubectl apply -k deploy
 
