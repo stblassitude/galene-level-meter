@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/gorilla/websocket v1.5.3
-	github.com/pion/ice/v4 v4.4.11
+	github.com/pion/ice/v4 v4.4.12
 	github.com/pion/interceptor v0.1.53
 	github.com/pion/opus v0.2.0
 	github.com/pion/webrtc/v4 v4.2.26
